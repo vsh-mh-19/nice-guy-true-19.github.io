@@ -1,13 +1,120 @@
 ---
+import Layout from '../layouts/Layout.astro';
+
+const skills = [
+  'Python', 'Java (learning)', 'C/C++', 'Flask', 'JavaScript',
+  'SQL', 'MySQL', 'Docker', 'Git', 'Jupyter', 'Streamlit'
+];
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lad | Portfolio</title>
-  </head>
-  <body>
-    <h1>Hi, I'm Lad</h1>
-    <p>Portfolio coming soon.</p>
-  </body>
-</html>
+<Layout>
+  <section class="hero">
+    <p class="hello">Hi there, I'm</p>
+    <h1 class="name">Vansh Mhatre</h1>
+    <p class="typing"><span id="typed"></span><span class="cursor">|</span></p>
+    <p class="location">Vadodara, Gujarat</p>
+    <div class="buttons">
+      <a href="#projects" class="btn">See my work</a>
+      <a href="#contact" class="btn btn-outline">Contact me</a>
+    </div>
+  </section>
+
+  <section id="about" class="card reveal">
+    <h2>About me</h2>
+    <p>
+      Hi, I'm Vansh. I'm a Computer Science student who is learning by building.
+      I enjoy small web apps and AI experiments, and I'm growing my skills one
+      project at a time.
+    </p>
+  </section>
+
+  <section id="skills" class="card reveal">
+    <h2>Skills</h2>
+    <ul class="chips">
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="project card placeholder">
+        <h3>[Project Name]</h3>
+        <p>[One-line description]</p>
+        <p class="tags">[Tech used]</p>
+      </article>
+      <article class="project card placeholder">
+        <h3>[Project Name]</h3>
+        <p>[One-line description]</p>
+        <p class="tags">[Tech used]</p>
+      </article>
+      <article class="project card placeholder">
+        <h3>[Project Name]</h3>
+        <p>[One-line description]</p>
+        <p class="tags">[Tech used]</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="education" class="card reveal placeholder">
+    <h2>Education</h2>
+    <p>[Degree] | [University] | [Years]</p>
+    <p>[Grades or CGPA]</p>
+  </section>
+
+  <section id="contact" class="card reveal">
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li>Email: <span class="placeholder">[your email]</span></li>
+      <li>Phone: <span class="placeholder">[your phone]</span></li>
+      <li>GitHub: <span class="placeholder">[github link]</span></li>
+      <li>LinkedIn: <span class="placeholder">[linkedin link]</span></li>
+      <li>Resume: <span class="placeholder">[resume link]</span></li>
+    </ul>
+  </section>
+</Layout>
+
+<script>
+  // Typing effect
+  const el = document.getElementById('typed');
+  const phrases = [
+    'Computer Science student',
+    'Learning by building',
+    'Web and AI explorer',
+    'Always improving'
+  ];
+  let i = 0, pos = 0, deleting = false;
+
+  function tick() {
+    const word = phrases[i];
+    if (!deleting) {
+      pos++;
+      el.textContent = word.slice(0, pos);
+      if (pos === word.length) {
+        deleting = true;
+        return setTimeout(tick, 1500);
+      }
+    } else {
+      pos--;
+      el.textContent = word.slice(0, pos);
+      if (pos === 0) {
+        deleting = false;
+        i = (i + 1) % phrases.length;
+        return setTimeout(tick, 400);
+      }
+    }
+    setTimeout(tick, deleting ? 40 : 90);
+  }
+  tick();
+
+  // Fade sections in as you scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
